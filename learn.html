@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f6f6f2" />
+  <title>Shabd — English to Hindi, made memorable</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#home" aria-label="Shabd home"><span class="brand-mark">श</span><span>shabd<span class="brand-dot">.</span><small>YOUR WORD COMPANION</small></span></a>
+      <div class="nav-label">LEARN</div>
+      <nav class="main-nav" aria-label="Main navigation">
+        <button class="nav-item active" data-page="home"><span class="nav-icon">⌕</span> Discover <span class="nav-arrow">↗</span></button>
+        <button class="nav-item" data-page="favorites"><span class="nav-icon">♡</span> My words <span class="nav-count" id="fav-count">0</span></button>
+        <button class="nav-item" data-page="daily"><span class="nav-icon">✳</span> Daily word</button>
+        <button class="nav-item" data-page="practice"><span class="nav-icon">▤</span> Practice</button>
+        <button class="nav-item" data-page="history"><span class="nav-icon">◷</span> Search history</button>
+      </nav>
+      <div class="sidebar-bottom"><div class="side-note"><span class="note-icon">✦</span><strong>A little every day.</strong><p>Small words. Big confidence. Keep showing up.</p><div class="streak"><span>☀</span> Your learning journey</div></div><div class="side-footer">Made for curious minds <span>♥</span></div></div>
+    </aside>
+    <main class="main-area">
+      <header class="topbar"><button class="mobile-brand" data-page="home"><span class="brand-mark">श</span> shabd<span class="brand-dot">.</span></button><div class="topbar-right"><span class="today-label" id="today-label"></span><button class="avatar" aria-label="Your profile">R</button></div></header>
+      <div class="content-wrap">
+        <section id="page-home" class="page active">
+          <div class="welcome-row"><div><div class="eyebrow"><span class="sun-dot"></span> YOUR ENGLISH, ONE WORD AT A TIME</div><h1>Find the right<br><em>word.</em></h1><p class="intro">A thoughtful English-to-Hindi dictionary to help you understand, pronounce and remember.</p></div><div class="hero-art" aria-hidden="true"><span class="art-orbit orbit-one"></span><span class="art-orbit orbit-two"></span><span class="art-sun"></span><span class="art-word">अर्थ</span><span class="art-caption">meaning, with feeling</span><span class="art-leaf">✳</span></div></div>
+          <form class="search-form" id="search-form"><span class="search-icon">⌕</span><input id="word-input" autocomplete="off" placeholder="Type an English word…" aria-label="English word to look up" /><button type="submit">Explore word <span>→</span></button></form><div class="search-hint"><span>TRY</span><button class="suggestion">serendipity</button><i>·</i><button class="suggestion">resilient</button><i>·</i><button class="suggestion">sonder</button><span class="hint-right">⌘ K <span>to search</span></span></div>
+          <div id="result-area" class="result-area"></div>
+          <div class="below-search" id="home-promos"><div class="section-head"><div><div class="eyebrow">A GOOD PLACE TO START</div><h2>Your daily dose of words</h2></div><button class="text-link" data-page="daily">See today's word <span>→</span></button></div><div class="promo-grid"><button class="promo-card daily-promo" data-page="daily"><div class="promo-top"><span class="tag tag-green">✳ DAILY WORD</span><span class="promo-arrow">↗</span></div><div class="promo-word" id="promo-word">Serendipity</div><div class="promo-hindi devanagari" id="promo-hindi">सुखद संयोग</div><div class="promo-foot">A little discovery, every day <span>→</span></div></button><button class="promo-card practice-promo" data-page="practice"><div class="promo-top"><span class="tag tag-rose">✎ QUICK PRACTICE</span><span class="promo-arrow">↗</span></div><div class="practice-decoration">“</div><div class="practice-teaser">Can you find<br>the right word?</div><div class="promo-foot">Put your vocabulary to the test <span>→</span></div></button><div class="quote-card"><span class="quote-star">✦</span><p>Words are, of course,<br>the most powerful drug<br>used by mankind.</p><span class="quote-author">— RUDYARD KIPLING</span><span class="quote-script devanagari">शब्दों की अपनी दुनिया होती है</span></div></div></div>
+          <div class="recent-block" id="recent-block"><div class="section-head"><div><div class="eyebrow">PICK UP WHERE YOU LEFT OFF</div><h2>Recently explored</h2></div><button class="text-link" data-page="history">View history <span>→</span></button></div><div id="recent-list" class="recent-list"></div></div>
+        </section>
+        <section id="page-favorites" class="page"><div class="page-heading"><div class="eyebrow">YOUR PERSONAL COLLECTION</div><h1>My <em>words.</em></h1><p class="intro">The words you want to keep close.</p></div><div id="favorites-list" class="collection-list"></div></section>
+        <section id="page-daily" class="page"><div class="page-heading"><div class="eyebrow"><span class="sun-dot"></span> A NEW WORD, EVERY DAY</div><h1>Today's <em>word.</em></h1><p class="intro">A small discovery to carry into your day.</p></div><div id="daily-card"></div></section>
+        <section id="page-practice" class="page"><div class="page-heading"><div class="eyebrow">MAKE IT STICK</div><h1>Word <em>practice.</em></h1><p class="intro">A few quick questions help new words find their way into memory.</p></div><div id="quiz-container"></div></section>
+        <section id="page-history" class="page"><div class="page-heading history-heading"><div><div class="eyebrow">YOUR LEARNING TRAIL</div><h1>Search <em>history.</em></h1><p class="intro">Every word you've looked up, all in one place.</p></div><div class="export-actions"><button class="button-secondary" id="print-history">▣ &nbsp; Print / Save PDF</button><button class="button-quiet" id="clear-history">Clear history</button></div></div><div id="history-list" class="collection-list"></div></section>
+        <footer class="page-footer"><span>शब्द <i>·</i> word · शब्दार्थ</span><span>Made for the love of language <span class="footer-heart">♥</span></span></footer>
+      </div>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
